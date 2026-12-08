@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saurabh Saha — Full Stack Developer</title>
+<meta name="description" content="Saurabh Saha is a full stack developer and digital marketing expert based in Assam, India. 60+ web tools built and shipped.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='72' font-size='64' font-family='monospace' fill='%2300ff41' text-anchor='middle'>&gt;_</text></svg>">
+<style>
+  :root{
+    --bg:#000000;
+    --panel:#050505;
+    --green:#00ff41;
+    --green-dim:#00c832;
+    --green-faint:#1a5c2a;
+    --text:#c8ffc8;
+    --muted:#7fb87f;
+    --border:#0f3d1a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Courier New",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:16px;line-height:1.7;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* subtle scanlines over everything */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
+    opacity:.5;
+  }
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline;text-shadow:0 0 8px var(--green)}
+  ::selection{background:var(--green);color:#000}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px 60px}
+  /* terminal window chrome */
+  .term{
+    border:1px solid var(--border);
+    background:var(--panel);
+    margin:18px 0 0;
+    box-shadow:0 0 24px rgba(0,255,65,.07);
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 14px;border-bottom:1px solid var(--border);
+    background:#020802;color:var(--muted);font-size:13px;
+  }
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .dot.r{background:#ff5f56}.dot.y{background:#ffbd2e}.dot.g{background:#27c93f}
+  .term-title{margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .term-body{padding:18px 18px 22px}
+  header.site{padding-top:0}
+  nav{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 4px 0;font-size:14px}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--green)}
+  nav a::before{content:"./";color:var(--green-faint)}
+  .prompt{color:var(--green);font-weight:700}
+  .cmd{color:var(--green)}
+  .dim{color:var(--muted)}
+  .faint{color:var(--green-faint)}
+  h1{font-size:clamp(26px,6vw,40px);line-height:1.25;color:var(--green);text-shadow:0 0 12px rgba(0,255,65,.45);margin:10px 0 6px}
+  h2{font-size:20px;color:var(--green);margin:0 0 10px}
+  h2::before{content:"$ ";color:var(--green-dim)}
+  h3{font-size:16px;color:var(--green);margin:18px 0 4px}
+  p{margin:0 0 12px}
+  .status{color:var(--green);font-size:14px}
+  .status::before{content:"● ";color:var(--green)}
+  .hero-sub{font-size:17px;color:var(--text)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 4px}
+  .btn{
+    display:inline-block;border:1px solid var(--green);color:var(--green);
+    padding:9px 18px;font-size:15px;background:transparent;cursor:pointer;
+  }
+  .btn:hover{background:var(--green);color:#000;text-decoration:none;text-shadow:none}
+  .btn.ghost{border-color:var(--green-faint);color:var(--muted)}
+  .btn.ghost:hover{border-color:var(--green);color:#000}
+  section{margin-top:34px}
+  .sec-head{border-bottom:1px dashed var(--border);padding-bottom:8px;margin-bottom:14px}
+  pre{
+    background:#020802;border:1px solid var(--border);
+    padding:16px;overflow-x:auto;font-size:14px;line-height:1.6;color:var(--text);
+    margin:14px 0;
+  }
+  pre .k{color:var(--green)} pre .s{color:#8affc1} pre .b{color:#5eead4}
+  table.facts{width:100%;border-collapse:collapse;font-size:15px}
+  table.facts td{padding:7px 4px;border-bottom:1px dashed #0a2a12;vertical-align:top}
+  table.facts td:first-child{color:var(--green);width:110px;white-space:nowrap}
+  table.facts td:first-child::after{content:":"}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .tag{border:1px solid var(--border);padding:3px 10px;font-size:13px;color:var(--text);background:#020802}
+  .skill{margin-bottom:20px}
+  .skill .dir{color:var(--green)}
+  .skill .dir::before{content:"drwxr-xr-x  ";color:var(--green-faint);font-size:13px}
+  .proj{
+    border:1px solid var(--border);background:var(--panel);
+    padding:16px 18px;margin:0 0 14px;
+  }
+  .proj:hover{border-color:var(--green);box-shadow:0 0 16px rgba(0,255,65,.12)}
+  .proj h3{margin:0 0 4px}
+  .proj h3::before{content:"./";color:var(--green-faint)}
+  .proj p{margin:0 0 10px;color:var(--text)}
+  .open{font-size:14px}
+  .open::before{content:"[ ";color:var(--green-faint)}
+  .open::after{content:" ]";color:var(--green-faint)}
+  .cursor{display:inline-block;width:9px;height:18px;background:var(--green);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  footer{margin-top:44px;border-top:1px dashed var(--border);padding-top:16px;color:var(--muted);font-size:13px}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--green)}
+  #matrix{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none}
+  .hero{position:relative;overflow:hidden}
+  .hero .term-body{position:relative;z-index:1}
+  @media (max-width:560px){
+    body{font-size:15px}
+    table.facts td:first-child{width:92px}
+    .term-body{padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cursor{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- terminal window -->
+  <div class="term hero">
+    <canvas id="matrix" aria-hidden="true"></canvas>
+    <div class="term-bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="term-title">saurabh@qzz: ~</span>
+    </div>
+    <div class="term-body">
+      <nav>
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#projects">projects</a>
+        <a href="#contact">contact</a>
+      </nav>
+
+      <p class="status" style="margin-top:18px">Available for work</p>
+      <p><span class="prompt">saurabh@qzz:~$</span> <span class="cmd">whoami</span></p>
+      <h1>Hi, I'm Saurabh Saha.<br>I build things for the web.</h1>
+      <p class="hero-sub">Full stack developer and digital marketing expert based in Assam, India. I turn ideas into fast, clean, working products — 60+ shipped and counting.</p>
+      <div class="btns">
+        <a class="btn" href="#projects">./view_my_work</a>
+        <a class="btn ghost" href="https://github.com/sauravhhh" target="_blank" rel="noopener">github --profile</a>
+      </div>
+      <p style="margin-top:14px"><span class="prompt">saurabh@qzz:~$</span> <span class="cursor"></span></p>
+    </div>
+  </div>
+
+  <!-- about -->
+  <section id="about">
+    <div class="sec-head"><h2>cat about.txt</h2></div>
+    <h3>Developer, marketer, shipper.</h3>
+    <p>I care about products that work in the real world — fast to load, simple to use, and built to solve an actual problem.</p>
+    <p>I'm Saurabh Saha, a 25-year-old developer from Assam, India, with a B.Com degree and a PGDCA. I work across the full stack — from interface design to deployment — and pair that with digital marketing so the things I build actually reach people.</p>
+    <p>My approach is simple: start with the problem, ship the smallest thing that solves it, then iterate. That is how a personal toolkit of small utilities grew into 60+ public web apps, used by real people every day.</p>
+
+    <pre><span class="faint">// about.js</span>
+<span class="k">const</span> saurabh = {
+  <span class="b">name</span>: <span class="s">"Saurabh Saha"</span>,
+  <span class="b">role</span>: <span class="s">"Full Stack Developer"</span>,
+  <span class="b">base</span>: <span class="s">"Assam, India"</span>,
+  <span class="b">education</span>: [<span class="s">"B.Com"</span>, <span class="s">"PGDCA"</span>],
+  <span class="b">shipsFast</span>: <span class="k">true</span>,
+  <span class="b">openToWork</span>: <span class="k">true</span>
+};</pre>
+
+    <table class="facts">
+      <tr><td>Location</td><td>Assam, India</td></tr>
+      <tr><td>Education</td><td>B.Com, PGDCA</td></tr>
+      <tr><td>Experience</td><td>Full stack web development, UI/UX, digital marketing</td></tr>
+      <tr><td>Languages</td><td>English, Assamese, Hindi, Bengali (fluent) · Nepali (basic)</td></tr>
+      <tr><td>Currently</td><td>Open to freelance and full-time opportunities</td></tr>
+    </table>
+  </section>
+
+  <!-- skills -->
+  <section id="skills">
+    <div class="sec-head"><h2>ls skills/</h2></div>
+    <p class="dim">What I work with. A practical toolkit built from shipping real projects, not tutorials.</p>
+
+    <div class="skill">
+      <p class="dir">frontend/</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive Design</span></div>
+    </div>
+    <div class="skill">
+      <p class="dir">design/</p>
+      <div class="tags"><span class="tag">UI/UX</span><span class="tag">Photoshop</span><span class="tag">Wireframing</span></div>
+    </div>
+    <div class="skill">
+      <p class="dir">marketing/</p>
+      <div class="tags"><span class="tag">SEO / SEM</span><span class="tag">Instagram Marketing</span><span class="tag">Content Strategy</span></div>
+    </div>
+    <div class="skill">
+      <p class="dir">business/</p>
+      <div class="tags"><span class="tag">Tally ERP</span><span class="tag">MS Excel</span><span class="tag">MS Word</span></div>
+    </div>
+  </section>
+
+  <!-- projects -->
+  <section id="projects">
+    <div class="sec-head"><h2>cat projects/</h2></div>
+    <p class="dim">Selected work. A few of the tools I've designed, built, and deployed. All live, all used.</p>
+
+    <div class="proj">
+      <h3>Artho</h3>
+      <p>Assamese–English dictionary with instant live lookup, dark mode, and a clean mobile-first interface.</p>
+      <a class="open" href="https://arthoo.vercel.app" target="_blank" rel="noopener">open live ↗</a>
+    </div>
+
+    <div class="proj">
+      <h3>EarthQ</h3>
+      <p>Live earthquake tracker on USGS data — map view, magnitude filters, and IST timestamps.</p>
+      <a class="open" href="https://earthqck.vercel.app" target="_blank" rel="noopener">open live ↗</a>
+    </div>
+
+    <div class="proj">
+      <h3>Airlume</h3>
+      <p>Air quality checker — search any city for live AQI, pollutant breakdowns, and what they mean for you.</p>
+      <a class="open" href="https://airlumes.vercel.app" target="_blank" rel="noopener">open live ↗</a>
+    </div>
+
+    <p>Plus 50+ more utilities, calculators, and experiments — all open source on <a href="https://github.com/sauravhhh" target="_blank" rel="noopener">GitHub</a>.</p>
+  </section>
+
+  <!-- contact -->
+  <section id="contact">
+    <div class="sec-head"><h2>./contact.sh</h2></div>
+    <h3>Let's build something.</h3>
+    <p>Have a project in mind, a role to fill, or just want to say hello? My inbox is open — I usually reply within a day.</p>
+    <div class="btns">
+      <a class="btn" href="mailto:saurabh@hey.mailb.us">mail saurabh@hey.mailb.us</a>
+      <a class="btn ghost" href="https://github.com/sauravhhh" target="_blank" rel="noopener">github.com/sauravhhh</a>
+    </div>
+    <p class="dim">Currently based in Assam, India. Open to freelance projects, collaborations, and interesting conversations about building for the web.</p>
+  </section>
+
+  <footer>
+    <p>© 2026 Saurabh Saha. Built with care in Assam, India.</p>
+    <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a> · <a href="https://github.com/sauravhhh" target="_blank" rel="noopener">GitHub</a></p>
+    <p class="faint">saurabh@qzz:~$ exit <span class="cursor"></span></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // Lightweight matrix rain in the hero only; skips on reduced motion.
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('matrix');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d');
+  var chars = '01<>/\\|#$%&*+=;:アイウエオカキクケコサシスセソ';
+  var fontSize = 14, columns = 0, drops = [];
+  function resize(){
+    var hero = c.parentElement;
+    c.width = hero.offsetWidth; c.height = hero.offsetHeight;
+    columns = Math.floor(c.width / fontSize);
+    drops = [];
+    for (var i = 0; i < columns; i++) drops[i] = Math.floor(Math.random() * -40);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  var last = 0;
+  function draw(t){
+    if (t - last < 66) { requestAnimationFrame(draw); return; }
+    last = t;
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#00ff41';
+    ctx.font = fontSize + 'px monospace';
+    for (var i = 0; i < drops.length; i++){
+      var ch = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > c.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
